@@ -1,22 +1,36 @@
 <script setup lang="ts">
-import { ref, onMounted } from 'vue'
+import { ref } from 'vue'
 import { useBooks } from '../composables/useBooks'
 
-const { books, searchBooks } = useBooks()
-const query = ref('')
+const { books, loading, error, searchBooks } = useBooks()
+const searchQuery = ref('')
+const hasSearched = ref<boolean>(false)
 
-searchBooks(query.value)
+const handleSearch = (searchQuery: string) => {
+  const searchedTerm = searchQuery.trim()
+  if (!searchedTerm) {
+    return
+  }
+  searchBooks(searchedTerm)
+  hasSearched.value = true
+}
 </script>
 
 <template>
   <h1>Welcome to the Search View</h1>
 
-  <form @submit.prevent="searchBooks(query)">
-    <input v-model="query" type="text" placeholder="Search for books" />
+  <form @submit.prevent="handleSearch(searchQuery)">
+    <input v-model="searchQuery" type="text" placeholder="Search for books" />
     <button type="submit">Search</button>
   </form>
 
-  <ul>
-    <li v-for="book in books" :key="book.id" class="py-2">{{ book.title }}</li>
-  </ul>
+  <div v-if="!hasSearched">Please search for your books</div>
+  <div v-else-if="loading">Loading...</div>
+  <div v-else-if="error">Something went wrong: {{ error }}</div>
+  <p v-else-if="books.length === 0">No books found!</p>
+  <div v-else>
+    <ul>
+      <li v-for="book in books" :key="book.key">{{ book.title }}</li>
+    </ul>
+  </div>
 </template>

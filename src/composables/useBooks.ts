@@ -8,13 +8,14 @@ const error = ref<string | null>(null)
 
 export const useBooks = () => {
   const searchBooks = async (query: string) => {
+    books.value = []
     loading.value = true
     error.value = null
     try {
       const result = await bookService(query)
       books.value = result
     } catch (err) {
-      error.value = (err as Error).message
+      error.value = err instanceof Error ? err.message : String(err)
     } finally {
       loading.value = false
     }
