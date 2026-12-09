@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { ref } from 'vue'
 import { useBooks } from '../composables/useBooks'
+import BookCard from '@/components/Card/BookCard.vue'
 
 const { books, loading, error, searchBooks } = useBooks()
 const searchQuery = ref('')
@@ -29,8 +30,6 @@ const handleSearch = (searchQuery: string) => {
   <div v-else-if="error">Something went wrong: {{ error }}</div>
   <p v-else-if="books.length === 0">No books found!</p>
   <div v-else>
-    <ul>
-      <li v-for="book in books" :key="book.key">{{ book.title }}</li>
-    </ul>
+    <BookCard v-for="book in books" :key="book.key" :book="book" />
   </div>
 </template>
