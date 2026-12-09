@@ -8,6 +8,13 @@ const props = defineProps<{
 
 <template>
   <div>
+    <div v-if="book.cover_i !== undefined">
+      <img
+        :src="`https://covers.openlibrary.org/b/id/${book.cover_i}-M.jpg`"
+        class="w-50 h-auto"
+        :alt="book.title"
+      />
+    </div>
     <h2>{{ book.title }}</h2>
     <div v-if="book.author_name?.length">
       <ul>
