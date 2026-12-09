@@ -1,13 +1,17 @@
 import type { BookSearchResult } from '../types/BookSearchResult'
 import type { OpenLibrarySearchResponse } from '../types/OpenLibrarySearchResponse'
 
-export const bookService = async (query: string): Promise<BookSearchResult[]> => {
+export const bookService = async (
+  query: string,
+  signal: AbortSignal,
+): Promise<BookSearchResult[]> => {
   const queryString = query.trim()
   if (!queryString) {
     return []
   }
   const response = await fetch(
     `https://openlibrary.org/search.json?q=${encodeURIComponent(queryString)}`,
+    { signal },
   )
 
   if (!response.ok) {

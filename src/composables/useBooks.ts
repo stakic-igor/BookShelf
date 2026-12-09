@@ -7,17 +7,33 @@ const loading = ref<boolean>(false)
 const error = ref<string | null>(null)
 
 export const useBooks = () => {
+  let controller: AbortController | null = null
+
   const searchBooks = async (query: string) => {
+    if (controller) {
+      controller.abort()
+    }
+    controller = new AbortController()
+    const currentController = controller
+
     books.value = []
     loading.value = true
     error.value = null
     try {
-      const result = await bookService(query)
-      books.value = result
+      const result = await bookService(query, controller.signal)
+      if (controller === currentController) {
+        books.value = result
+      }
     } catch (err) {
-      error.value = err instanceof Error ? err.message : String(err)
+      if (err instanceof Error && err.name === 'AbortError') {
+        // Request was aborted, do nothing
+      } else {
+        error.value = err instanceof Error ? err.message : String(err)
+      }
     } finally {
-      loading.value = false
+      if (controller === currentController) {
+        loading.value = false
+      }
     }
   }
 
