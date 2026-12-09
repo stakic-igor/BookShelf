@@ -1,13 +1,19 @@
-import { ref } from 'vue'
+import { ref, onUnmounted } from 'vue'
 import type { BookSearchResult } from '../types/BookSearchResult'
 import { bookService } from '../services/bookService'
 
-const books = ref<BookSearchResult[]>([])
-const loading = ref<boolean>(false)
-const error = ref<string | null>(null)
-
 export const useBooks = () => {
+  const books = ref<BookSearchResult[]>([])
+  const loading = ref<boolean>(false)
+  const error = ref<string | null>(null)
   let controller: AbortController | null = null
+
+  onUnmounted(() => {
+    if (controller) {
+      controller.abort()
+      controller = null
+    }
+  })
 
   const searchBooks = async (query: string) => {
     if (controller) {
@@ -20,11 +26,12 @@ export const useBooks = () => {
     loading.value = true
     error.value = null
     try {
-      const result = await bookService(query, controller.signal)
+      const result = await bookService(query, currentController.signal)
       if (controller === currentController) {
         books.value = result
       }
     } catch (err) {
+      if (controller !== currentController) return
       if (err instanceof Error && err.name === 'AbortError') {
         // Request was aborted, do nothing
       } else {
