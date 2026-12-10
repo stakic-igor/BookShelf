@@ -3,6 +3,8 @@ import type { OpenLibrarySearchResponse } from '../types/OpenLibrarySearchRespon
 
 export const bookService = async (
   query: string,
+  page: number,
+  limit: number,
   signal: AbortSignal,
 ): Promise<BookSearchResult[]> => {
   const queryString = query.trim()
@@ -10,7 +12,7 @@ export const bookService = async (
     return []
   }
   const response = await fetch(
-    `https://openlibrary.org/search.json?q=${encodeURIComponent(queryString)}`,
+    `https://openlibrary.org/search.json?q=${encodeURIComponent(queryString)}&page=${page}&limit=${limit}`,
     { signal },
   )
 

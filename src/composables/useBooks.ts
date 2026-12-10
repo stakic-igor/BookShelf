@@ -8,6 +8,9 @@ export const useBooks = () => {
   const error = ref<string | null>(null)
   let controller: AbortController | null = null
 
+  const currentPage = ref(1)
+  const itemsPerPage = ref(20)
+
   onUnmounted(() => {
     if (controller) {
       controller.abort()
@@ -25,8 +28,14 @@ export const useBooks = () => {
     books.value = []
     loading.value = true
     error.value = null
+    currentPage.value = 1
     try {
-      const result = await bookService(query, currentController.signal)
+      const result = await bookService(
+        query,
+        currentPage.value,
+        itemsPerPage.value,
+        currentController.signal,
+      )
       if (controller === currentController) {
         books.value = result
       }
@@ -48,6 +57,8 @@ export const useBooks = () => {
     books,
     loading,
     error,
+    currentPage,
+    itemsPerPage,
     searchBooks,
   }
 }
