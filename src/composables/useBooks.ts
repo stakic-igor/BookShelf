@@ -1,4 +1,4 @@
-import { ref, onUnmounted, computed } from 'vue'
+import { ref, onUnmounted, computed, watch } from 'vue'
 import type { BookSearchResult } from '../types/BookSearchResult'
 import { bookService } from '../services/bookService'
 
@@ -7,6 +7,8 @@ export const useBooks = () => {
   const loading = ref<boolean>(false)
   const error = ref<string | null>(null)
   let controller: AbortController | null = null
+  const currentQuery = ref('')
+  let isNewSearch = false
 
   const totalResults = ref(0)
   const currentPage = ref(1)
@@ -21,22 +23,25 @@ export const useBooks = () => {
 
   const totalPages = computed(() => Math.ceil(totalResults.value / itemsPerPage.value))
 
-  const searchBooks = async (query: string) => {
+  const fetchBooks = async (page: number) => {
+    // Abort any ongoing request before starting a new one
     if (controller) {
       controller.abort()
     }
+
+    // Create a new AbortController for the current request
     controller = new AbortController()
     const currentController = controller
 
     books.value = []
     loading.value = true
     error.value = null
-    currentPage.value = 1
     totalResults.value = 0
+
     try {
       const result = await bookService(
-        query,
-        currentPage.value,
+        currentQuery.value,
+        page,
         itemsPerPage.value,
         currentController.signal,
       )
@@ -57,6 +62,26 @@ export const useBooks = () => {
       }
     }
   }
+
+  const searchBooks = (query: string) => {
+    currentQuery.value = query
+
+    if (currentPage.value !== 1) {
+      isNewSearch = true
+      currentPage.value = 1
+    }
+
+    fetchBooks(1)
+  }
+
+  watch(currentPage, (newPage) => {
+    if (isNewSearch) {
+      isNewSearch = false
+      return
+    }
+
+    fetchBooks(newPage)
+  })
 
   return {
     books,

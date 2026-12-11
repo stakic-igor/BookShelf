@@ -3,7 +3,7 @@ import { ref } from 'vue'
 import { useBooks } from '../composables/useBooks'
 import BookCard from '@/components/Card/BookCard.vue'
 
-const { books, loading, error, searchBooks } = useBooks()
+const { books, loading, error, searchBooks, currentPage } = useBooks()
 const searchQuery = ref('')
 const hasSearched = ref<boolean>(false)
 
@@ -19,7 +19,7 @@ const handleSearch = (searchQuery: string) => {
 
 <template>
   <h1>Welcome to the Search View</h1>
-
+  <button @click="currentPage = currentPage + 1">Go to page 2</button>
   <form @submit.prevent="handleSearch(searchQuery)">
     <input v-model="searchQuery" type="text" placeholder="Search for books" />
     <button type="submit">Search</button>
