@@ -1,4 +1,4 @@
-import { ref, onUnmounted } from 'vue'
+import { ref, onUnmounted, computed } from 'vue'
 import type { BookSearchResult } from '../types/BookSearchResult'
 import { bookService } from '../services/bookService'
 
@@ -8,6 +8,7 @@ export const useBooks = () => {
   const error = ref<string | null>(null)
   let controller: AbortController | null = null
 
+  const totalResults = ref(0)
   const currentPage = ref(1)
   const itemsPerPage = ref(20)
 
@@ -17,6 +18,8 @@ export const useBooks = () => {
       controller = null
     }
   })
+
+  const totalPages = computed(() => Math.ceil(totalResults.value / itemsPerPage.value))
 
   const searchBooks = async (query: string) => {
     if (controller) {
@@ -29,6 +32,7 @@ export const useBooks = () => {
     loading.value = true
     error.value = null
     currentPage.value = 1
+    totalResults.value = 0
     try {
       const result = await bookService(
         query,
@@ -37,7 +41,8 @@ export const useBooks = () => {
         currentController.signal,
       )
       if (controller === currentController) {
-        books.value = result
+        books.value = result.books
+        totalResults.value = result.totalResults
       }
     } catch (err) {
       if (controller !== currentController) return
@@ -59,6 +64,8 @@ export const useBooks = () => {
     error,
     currentPage,
     itemsPerPage,
+    totalResults,
+    totalPages,
     searchBooks,
   }
 }
