@@ -1,9 +1,11 @@
 <script setup lang="ts">
-import { navigationLinks } from '@/config/NavigationLinks'
+import { routes } from '@/router/routes'
+
+const navRoutes = routes.filter((route) => route.meta?.showInNav)
 </script>
 
 <template>
-  <RouterLink v-for="link in navigationLinks" :key="link.path" :to="link.path">
-    {{ link.name }}
+  <RouterLink v-for="link in navRoutes" :key="link.path" :to="link.path">
+    {{ link.meta?.label }}
   </RouterLink>
 </template>
