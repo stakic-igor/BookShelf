@@ -1,10 +1,12 @@
 <script setup lang="ts">
-import NavigationMain from './components/Navigation/NavigationMain.vue'
+import AppHeader from './components/App/Navigation/AppNavigation.vue'
+import AppFooter from './components/App/Footer/AppFooter.vue'
 </script>
 
 <template>
   <h1>Book Shelf</h1>
 
-  <NavigationMain />
+  <AppHeader />
   <router-view />
+  <AppFooter />
 </template>
