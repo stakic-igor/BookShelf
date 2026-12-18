@@ -3,6 +3,7 @@ import { ref } from 'vue'
 import { useBooks } from '../composables/useBooks'
 import BookCard from '@/components/Card/BookCard.vue'
 import AppPagination from '@/components/App/Pagination/AppPagination.vue'
+import SearchNoResult from '@/components/Search/SearchNoResult.vue'
 
 const { books, loading, error, searchBooks, currentPage, totalPages } = useBooks()
 const searchQuery = ref('')
@@ -30,7 +31,7 @@ const handleSearch = (searchQuery: string) => {
   <div v-if="!hasSearched">Please search for your books</div>
   <div v-else-if="loading">Loading...</div>
   <div v-else-if="error">Something went wrong: {{ error }}</div>
-  <p v-else-if="books.length === 0">No books found!</p>
+  <SearchNoResult v-else-if="books.length === 0" />
   <div v-else>
     <BookCard v-for="book in books" :key="book.key" :book="book" />
   </div>
