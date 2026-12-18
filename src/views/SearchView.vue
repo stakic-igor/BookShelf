@@ -22,18 +22,21 @@ const handleSearch = (searchQuery: string) => {
 </script>
 
 <template>
-  <h1>Welcome to the Search View</h1>
-  <form @submit.prevent="handleSearch(searchQuery)">
-    <input v-model="searchQuery" type="text" placeholder="Search for books" />
-    <button type="submit">Search</button>
-  </form>
+  <section class="container">
+    <h1>Welcome to the Search View</h1>
+    <form @submit.prevent="handleSearch(searchQuery)">
+      <input v-model="searchQuery" type="text" placeholder="Search for books" />
+      <button type="submit">Search</button>
+    </form>
 
-  <div v-if="!hasSearched">Please search for your books</div>
-  <div v-else-if="loading">Loading...</div>
-  <div v-else-if="error">Something went wrong: {{ error }}</div>
-  <SearchNoResult v-else-if="books.length === 0" />
-  <div v-else>
-    <BookCard v-for="book in books" :key="book.key" :book="book" />
-  </div>
-  <AppPagination :totalPages="totalPages" :currentPage="currentPage" @change="currentPage = $event" />
+    <div v-if="!hasSearched">Please search for your books</div>
+    <div v-else-if="loading">Loading...</div>
+    <div v-else-if="error">Something went wrong: {{ error }}</div>
+    <SearchNoResult v-else-if="books.length === 0" :searchQuery="searchQuery" />
+    <div v-else>
+      <BookCard v-for="book in books" :key="book.key" :book="book" />
+    </div>
+    <AppPagination :totalPages="totalPages" :currentPage="currentPage" @change="currentPage = $event" />
+
+  </section>
 </template>
