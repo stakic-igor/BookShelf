@@ -4,7 +4,11 @@ import AppFooter from '@/components/App/Footer/AppFooter.vue'
 </script>
 
 <template>
-  <AppHeader />
-  <router-view />
-  <AppFooter />
+  <div class="min-h-screen flex flex-col">
+    <AppHeader />
+    <main class="flex-1">
+      <router-view />
+    </main>
+    <AppFooter />
+  </div>
 </template>
