@@ -12,7 +12,7 @@ defineProps <{
         <IconSearchCross />
     </div>
     <h3 class="text-lg font-semibold mb-2">No Books found</h3>
-    <p class="text-center mb-2">We couldn't find any books matching your search: {{ searchQuery }}</p>
+    <p class="text-center mb-2">We couldn't find any books matching your search: <span class="font-semibold">{{ searchQuery }}</span></p>
     <p class="text-center font-semibold">Try a different title, author, or keyword</p>
 </section>
 

@@ -1,4 +1,6 @@
 <script setup lang="ts">
+import IconLeft from '@/components/Icons/IconLeft.vue'
+import IconRight from '@/components/Icons/IconRight.vue'
 const props = defineProps<{
   totalPages: number
   currentPage: number
@@ -21,19 +23,19 @@ const goToNextPage = () => {
   <div class="flex flex-col">
     <div class="flex flex-row">
       <button
-        class="p-2 bg-amber-800 text-amber-50 disabled:opacity-50"
+        class="p-2 bg-amber-800 disabled:opacity-50 "
         :disabled="currentPage <= 1"
         @click="goToPreviousPage"
       >
-        &lt;
+        <IconLeft class="size-4" />
       </button>
       <div>Current page: {{ currentPage }}</div>
       <button
-        class="p-2 bg-amber-800 text-amber-50 disabled:opacity-50"
+        class="p-2 bg-amber-800 disabled:opacity-50"
         :disabled="currentPage >= totalPages"
         @click="goToNextPage"
       >
-        &gt;
+        <IconRight class="size-4" />
       </button>
     </div>
     <div v-if="totalPages">Total pages: {{ totalPages }}</div>
