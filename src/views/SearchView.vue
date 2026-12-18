@@ -17,8 +17,6 @@ const handleSearch = (searchQuery: string) => {
   searchBooks(searchedTerm)
   hasSearched.value = true
 }
-
-
 </script>
 
 <template>
@@ -33,10 +31,13 @@ const handleSearch = (searchQuery: string) => {
     <div v-else-if="loading">Loading...</div>
     <div v-else-if="error">Something went wrong: {{ error }}</div>
     <SearchNoResult v-else-if="books.length === 0" :searchQuery="searchQuery" />
-    <div v-else>
+    <div v-else class="grid grid-cols-4 gap-2">
       <BookCard v-for="book in books" :key="book.key" :book="book" />
     </div>
-    <AppPagination :totalPages="totalPages" :currentPage="currentPage" @change="currentPage = $event" />
-
+    <AppPagination
+      :totalPages="totalPages"
+      :currentPage="currentPage"
+      @change="currentPage = $event"
+    />
   </section>
 </template>
