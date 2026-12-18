@@ -4,7 +4,7 @@ import AppNavigation from '@/components/App/Navigation/AppNavigation.vue'
 
 <template>
   <header class="py-2 border-b">
-    <section class="container mx-auto flex flex-row">
+    <section class="container flex flex-row justify-between">
       <RouterLink to="/"> Book Shelf </RouterLink>
       <AppNavigation />
     </section>
