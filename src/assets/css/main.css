@@ -15,4 +15,69 @@
 
 @theme {
   --font-sans: 'Inter', ui-sans-serif, system-ui, sans-serif;
+
+  /* Rose – base #C33149 */
+  --color-rose-50: #F9EAED;
+  --color-rose-100: #F3D6DB;
+  --color-rose-200: #E7ADB6;
+  --color-rose-300: #DB8392;
+  --color-rose-400: #CF5A6D;
+  --color-rose-500: #C33149;
+  --color-rose-600: #A62A3E;
+  --color-rose-700: #892233;
+  --color-rose-800: #6B1B28;
+  --color-rose-900: #4E141D;
+  --color-rose-950: #310C12;
+
+  /* Leaf – base #A8C256 */
+  --color-leaf-50: #F6F9EE;
+  --color-leaf-100: #EEF3DD;
+  --color-leaf-200: #DCE7BB;
+  --color-leaf-300: #CBDA9A;
+  --color-leaf-400: #B9CE78;
+  --color-leaf-500: #A8C256;
+  --color-leaf-600: #8FA549;
+  --color-leaf-700: #76883C;
+  --color-leaf-800: #5C6B2F;
+  --color-leaf-900: #434E22;
+  --color-leaf-950: #2A3116;
+
+  /* Cream – base #F3D9B1 */
+  --color-cream-50: #FEFBF7;
+  --color-cream-100: #FDF7EF;
+  --color-cream-200: #FAF0E0;
+  --color-cream-300: #F8E8D0;
+  --color-cream-400: #F5E1C1;
+  --color-cream-500: #F3D9B1;
+  --color-cream-600: #CFB896;
+  --color-cream-700: #AA987C;
+  --color-cream-800: #867761;
+  --color-cream-900: #615747;
+  --color-cream-950: #3D362C;
+
+  /* Clay – base #C29979 */
+  --color-clay-50: #F9F5F2;
+  --color-clay-100: #F3EBE4;
+  --color-clay-200: #E7D6C9;
+  --color-clay-300: #DAC2AF;
+  --color-clay-400: #CEAD94;
+  --color-clay-500: #C29979;
+  --color-clay-600: #A58267;
+  --color-clay-700: #886B55;
+  --color-clay-800: #6B5443;
+  --color-clay-900: #4E3D30;
+  --color-clay-950: #31261E;
+
+  /* Brick – base #A22522 */
+  --color-brick-50: #F6E9E9;
+  --color-brick-100: #ECD3D3;
+  --color-brick-200: #DAA8A7;
+  --color-brick-300: #C77C7A;
+  --color-brick-400: #B5514E;
+  --color-brick-500: #A22522;
+  --color-brick-600: #8A1F1D;
+  --color-brick-700: #711A18;
+  --color-brick-800: #591413;
+  --color-brick-900: #410F0E;
+  --color-brick-950: #290909;
 }
