@@ -6,9 +6,9 @@ const navRoutes = routes.filter((route) => route.meta?.showInNav)
 
 <template>
   <ul class="flex flex-row items-center gap-4">
-    <li v-for="link in navRoutes" :key="link.path">
-      <RouterLink :to="link.path">
-        {{ link.meta?.label }}
+    <li v-for="route in navRoutes" :key="route.path">
+      <RouterLink :to="route.path">
+        {{ route.meta?.label }}
       </RouterLink>
     </li>
   </ul>
