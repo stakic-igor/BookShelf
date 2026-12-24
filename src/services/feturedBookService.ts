@@ -1,7 +1,7 @@
 import type { FeaturedBookResponse } from '../types/FeaturedBookResponse'
-import type { FeaturedBook } from '../types/FeaturedBook'
+import type { BookSearchResult } from '@/types/BookSearchResult'
 
-export const fetchFeaturedBooks = async (subject: string): Promise<FeaturedBook[]> => {
+export const fetchFeaturedBooks = async (subject: string): Promise<BookSearchResult[]> => {
   const response = await fetch(
     `https://openlibrary.org/subjects/${subject}.json?details=true&limit=4`,
   )
@@ -11,5 +11,13 @@ export const fetchFeaturedBooks = async (subject: string): Promise<FeaturedBook[
   }
   const data: FeaturedBookResponse = await response.json()
 
-  return data.works
+  const books: BookSearchResult[] = data.works.map((work) => ({
+    key: work.key,
+    title: work.title,
+    first_publish_year: work.first_publish_year,
+    author_name: work.authors?.map((author) => author.name) || [],
+    cover_i: work.cover_id,
+  }))
+
+  return books
 }
