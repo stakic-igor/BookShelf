@@ -5,6 +5,7 @@ import BookCard from '@/components/Card/BookCard.vue'
 import AppPagination from '@/components/App/Pagination/AppPagination.vue'
 import SearchNoResult from '@/components/Search/SearchNoResult.vue'
 import BookCardSkeleton from '@/components/Card/BookCardSkeleton.vue'
+import IconSearch from '@/components/Icons/IconSearch.vue'
 
 const { books, loading, error, searchBooks, currentPage, totalPages } = useBooks()
 const searchQuery = ref('')
@@ -22,16 +23,22 @@ const handleSearch = (searchQuery: string) => {
 
 <template>
   <section class="container">
-    <h1>Find your next book</h1>
+    <h1 class="font-bold">Find your next book</h1>
     <p>Search millions of titles by title, author or keyword</p>
-    <form @submit.prevent="handleSearch(searchQuery)">
+    <form @submit.prevent="handleSearch(searchQuery)" class="flex flex-row">
       <input
         v-model="searchQuery"
         type="text"
+        class="border border-leaf-500 rounded-tl-md rounded-bl-md text-base py-2 px-2 w-80"
         placeholder="Title, author or keyword..."
         aria-label="Search books"
       />
-      <button type="submit">Search</button>
+      <button
+        type="submit"
+        class="flex flex-row flex-nowrap items-center bg-leaf-500 px-4 text-clay-900 cursor-pointer rounded-tr-md rounded-br-md"
+      >
+        <IconSearch /><span class="ml-2">Search</span>
+      </button>
     </form>
 
     <div v-if="!hasSearched">
