@@ -22,13 +22,21 @@ const handleSearch = (searchQuery: string) => {
 
 <template>
   <section class="container">
-    <h1>Welcome to the Search View</h1>
+    <h1>Find your next book</h1>
+    <p>Search millions of titles by title, author or keyword</p>
     <form @submit.prevent="handleSearch(searchQuery)">
-      <input v-model="searchQuery" type="text" placeholder="Search for books" />
+      <input
+        v-model="searchQuery"
+        type="text"
+        placeholder="Title, author or keyword..."
+        aria-label="Search books"
+      />
       <button type="submit">Search</button>
     </form>
 
-    <div v-if="!hasSearched">Please search for your books</div>
+    <div v-if="!hasSearched">
+      Start typing to explore the catalog. Try "Dune", "Tolkien", or "stoicism".
+    </div>
     <div v-else-if="loading" class="grid grid-cols-4 gap-4">
       <BookCardSkeleton v-for="n in 4" :key="n" />
     </div>
