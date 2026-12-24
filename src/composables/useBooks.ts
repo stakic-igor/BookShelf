@@ -1,6 +1,6 @@
 import { ref, onUnmounted, computed, watch } from 'vue'
-import type { BookSearchResult } from '../types/BookSearchResult'
-import { bookService } from '../services/bookService'
+import type { BookSearchResult } from '@/types/BookSearchResult'
+import { bookService } from '@/services/bookService'
 
 export const useBooks = () => {
   const books = ref<BookSearchResult[]>([])

@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { useFeaturedBooks } from '@/composables/useFeaturedBooks'
-import BookCard from '../Card/BookCard.vue'
-import BookCardSkeleton from '../Card/BookCardSkeleton.vue'
+import BookCard from '@/components/Card/BookCard.vue'
+import BookCardSkeleton from '@/components/Card/BookCardSkeleton.vue'
 const featureBooksSubjects = [
   { label: 'Art', value: 'history_of_art__art__design_styles' },
   { label: 'Fantasy', value: 'fantasy' },

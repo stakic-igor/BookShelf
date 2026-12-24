@@ -1,4 +1,4 @@
-import type { FeaturedBook } from './FeaturedBook'
+import type { FeaturedBook } from '@/types/FeaturedBook'
 
 export interface FeaturedBookResponse {
   key: string

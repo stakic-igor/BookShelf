@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import type { BookSearchResult } from '../../types/BookSearchResult'
+import type { BookSearchResult } from '@/types/BookSearchResult'
 
 const props = defineProps<{
   book: BookSearchResult

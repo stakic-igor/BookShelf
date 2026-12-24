@@ -1,4 +1,4 @@
-import type { FeaturedBookResponse } from '../types/FeaturedBookResponse'
+import type { FeaturedBookResponse } from '@/types/FeaturedBookResponse'
 import type { BookSearchResult } from '@/types/BookSearchResult'
 
 export const featuredBookService = async (subject: string): Promise<BookSearchResult[]> => {

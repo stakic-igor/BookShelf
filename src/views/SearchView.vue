@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { ref } from 'vue'
-import { useBooks } from '../composables/useBooks'
+import { useBooks } from '@/composables/useBooks'
 import BookCard from '@/components/Card/BookCard.vue'
 import AppPagination from '@/components/App/Pagination/AppPagination.vue'
 import SearchNoResult from '@/components/Search/SearchNoResult.vue'

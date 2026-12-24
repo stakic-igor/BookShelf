@@ -1,5 +1,5 @@
 import { ref, watch } from 'vue'
-import type { BookSearchResult } from '../types/BookSearchResult'
+import type { BookSearchResult } from '@/types/BookSearchResult'
 import { featuredBookService } from '@/services/featuredBookService'
 
 export const useFeaturedBooks = () => {

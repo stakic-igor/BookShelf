@@ -1,4 +1,4 @@
-import type { BookSearchResult } from './BookSearchResult'
+import type { BookSearchResult } from '@/types/BookSearchResult'
 
 export interface OpenLibrarySearchResponse {
   docs: BookSearchResult[]

@@ -1,5 +1,5 @@
-import type { OpenLibrarySearchResponse } from '../types/OpenLibrarySearchResponse'
-import type { BookServiceResponse } from '../types/BookServiceResponse'
+import type { OpenLibrarySearchResponse } from '@/types/OpenLibrarySearchResponse'
+import type { BookServiceResponse } from '@/types/BookServiceResponse'
 
 export const bookService = async (
   query: string,
