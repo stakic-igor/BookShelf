@@ -23,7 +23,7 @@ const props = defineProps<{
       <h2 class="text-lg font-semibold mb-2">{{ book.title }}</h2>
       <div v-if="book.author_name?.length">
         <ul class="flex flex-row">
-          <li v-for="author in book.author_name" :key="author">{{ author }},</li>
+          <li>{{ book.author_name?.join(', ') }}</li>
         </ul>
       </div>
       <div v-if="book.first_publish_year">{{ book.first_publish_year }}</div>
