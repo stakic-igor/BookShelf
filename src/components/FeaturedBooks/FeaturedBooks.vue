@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { useFeaturedBooks } from '@/composables/useFeaturedBooks'
 import BookCard from '../Card/BookCard.vue'
+import BookCardSkeleton from '../Card/BookCardSkeleton.vue'
 const featureBooksSubjects = [
   { label: 'Art', value: 'history_of_art__art__design_styles' },
   { label: 'Fantasy', value: 'fantasy' },
@@ -24,7 +25,9 @@ const selectSubject = (subject: string) => {
         <button @click="selectSubject(subject.value)">{{ subject.label }}</button>
       </li>
     </ul>
-    <div v-if="loading">Loading...</div>
+    <div v-if="loading" class="grid grid-cols-4 gap-4">
+      <BookCardSkeleton v-for="n in 4" :key="n" />
+    </div>
     <div v-else-if="error">{{ error }}</div>
     <div v-else class="grid grid-cols-4 gap-4">
       <BookCard v-for="book in books" :key="book.key" :book="book" />
