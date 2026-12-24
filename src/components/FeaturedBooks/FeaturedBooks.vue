@@ -2,6 +2,7 @@
 import { useFeaturedBooks } from '@/composables/useFeaturedBooks'
 import BookCard from '@/components/Card/BookCard.vue'
 import BookCardSkeleton from '@/components/Card/BookCardSkeleton.vue'
+import { computed } from 'vue'
 const featureBooksSubjects = [
   { label: 'Art', value: 'history_of_art__art__design_styles' },
   { label: 'Fantasy', value: 'fantasy' },
@@ -11,6 +12,10 @@ const featureBooksSubjects = [
 ]
 
 const { books, loading, error, selectedSubject } = useFeaturedBooks()
+const selectedSubjectLabel = computed(() => {
+  const subject = featureBooksSubjects.find((s) => s.value === selectedSubject.value)
+  return subject ? subject.label : ''
+})
 
 const selectSubject = (subject: string) => {
   selectedSubject.value = subject
@@ -19,7 +24,7 @@ const selectSubject = (subject: string) => {
 
 <template>
   <section class="container my-6">
-    <h1 class="font-bold">Featured Books {{ selectedSubject }}</h1>
+    <h1 class="font-bold">Featured Books in {{ selectedSubjectLabel }}</h1>
     <ul class="flex flex-row">
       <li v-for="subject in featureBooksSubjects" :key="subject.value">
         <button @click="selectSubject(subject.value)">{{ subject.label }}</button>

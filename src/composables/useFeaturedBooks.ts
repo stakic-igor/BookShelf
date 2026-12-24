@@ -6,7 +6,7 @@ export const useFeaturedBooks = () => {
   const books = ref<BookSearchResult[]>([])
   const loading = ref(false)
   const error = ref<string | null>(null)
-  const selectedSubject = ref('history')
+  const selectedSubject = ref('history_of_art__art__design_styles')
 
   const fetchFeaturedBooks = async () => {
     loading.value = true
