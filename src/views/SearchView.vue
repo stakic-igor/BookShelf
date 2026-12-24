@@ -4,6 +4,7 @@ import { useBooks } from '../composables/useBooks'
 import BookCard from '@/components/Card/BookCard.vue'
 import AppPagination from '@/components/App/Pagination/AppPagination.vue'
 import SearchNoResult from '@/components/Search/SearchNoResult.vue'
+import BookCardSkeleton from '@/components/Card/BookCardSkeleton.vue'
 
 const { books, loading, error, searchBooks, currentPage, totalPages } = useBooks()
 const searchQuery = ref('')
@@ -28,7 +29,9 @@ const handleSearch = (searchQuery: string) => {
     </form>
 
     <div v-if="!hasSearched">Please search for your books</div>
-    <div v-else-if="loading">Loading...</div>
+    <div v-else-if="loading" class="grid grid-cols-4 gap-4">
+      <BookCardSkeleton v-for="n in 4" :key="n" />
+    </div>
     <div v-else-if="error">Something went wrong: {{ error }}</div>
     <SearchNoResult v-else-if="books.length === 0" :searchQuery="searchQuery" />
     <div v-else class="grid grid-cols-4 gap-4">
