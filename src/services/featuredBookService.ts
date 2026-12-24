@@ -1,10 +1,8 @@
 import type { FeaturedBookResponse } from '../types/FeaturedBookResponse'
 import type { BookSearchResult } from '@/types/BookSearchResult'
 
-export const fetchFeaturedBooks = async (subject: string): Promise<BookSearchResult[]> => {
-  const response = await fetch(
-    `https://openlibrary.org/subjects/${subject}.json?details=true&limit=4`,
-  )
+export const featuredBookService = async (subject: string): Promise<BookSearchResult[]> => {
+  const response = await fetch(`https://openlibrary.org/subjects/${subject}.json?limit=4`)
 
   if (!response.ok) {
     throw new Error(`Failed to fetch featured books. Status: ${response.status}`)
