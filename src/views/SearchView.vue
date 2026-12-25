@@ -24,28 +24,44 @@ const handleSearch = (searchQuery: string) => {
 <template>
   <section class="container">
     <h1 class="text-3xl font-bold my-6 text-center">Find your next book</h1>
-    <p>Search millions of titles by title, author or keyword</p>
     <form
       @submit.prevent="handleSearch(searchQuery)"
       class="flex flex-row"
     >
-      <input
-        v-model="searchQuery"
-        type="text"
-        class="border border-leaf-500 rounded-tl-md rounded-bl-md text-base py-2 px-2 w-80"
-        placeholder="Title, author or keyword..."
-        aria-label="Search books"
-      />
-      <button
-        type="submit"
-        class="flex flex-row flex-nowrap items-center bg-leaf-500 px-4 text-clay-900 cursor-pointer rounded-tr-md rounded-br-md hover:bg-leaf-600 hover:text-clay-800"
-      >
-        <IconSearch /><span class="ml-2">Search</span>
-      </button>
+      <div class="flex flex-col">
+        <label
+          for="searchQuery"
+          class="text-sm"
+          >Search millions of titles by title, author or keyword</label
+        >
+        <div class="flex flex-row mt-1">
+          <input
+            v-model="searchQuery"
+            id="searchQuery"
+            type="text"
+            class="border border-leaf-500 rounded-tl-md rounded-bl-md text-base py-2 px-2 w-80"
+            placeholder="Title, author or keyword..."
+            aria-label="Search books"
+          />
+          <button
+            type="submit"
+            class="flex flex-row flex-nowrap items-center bg-leaf-500 px-4 text-clay-900 cursor-pointer rounded-tr-md rounded-br-md hover:bg-leaf-600 hover:text-clay-800"
+          >
+            <IconSearch /><span class="ml-2">Search</span>
+          </button>
+        </div>
+      </div>
     </form>
 
-    <div v-if="!hasSearched">
-      Start typing to explore the catalog. Try "Dune", "Tolkien", or "stoicism".
+    <div
+      v-if="!hasSearched"
+      class="mt-2"
+    >
+      <p class="text-gray-500 text-sm">
+        Start typing to explore the catalog. Try
+        <span class="font-semibold">"Dune", "Tolkien",</span> or
+        <span class="font-semibold">"stoicism"</span>.
+      </p>
     </div>
     <div
       v-else-if="loading"
