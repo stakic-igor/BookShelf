@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import type { BookSearchResult } from '@/types/BookSearchResult'
 
-const props = defineProps<{
+defineProps<{
   book: BookSearchResult
 }>()
 </script>

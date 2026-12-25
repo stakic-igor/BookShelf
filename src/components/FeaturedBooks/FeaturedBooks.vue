@@ -3,6 +3,8 @@ import { useFeaturedBooks } from '@/composables/useFeaturedBooks'
 import BookCard from '@/components/Card/BookCard.vue'
 import BookCardSkeleton from '@/components/Card/BookCardSkeleton.vue'
 import { computed } from 'vue'
+import FeaturedBookCategories from './FeaturedBookCategories.vue'
+
 const featureBooksSubjects = [
   { label: 'Art', value: 'history_of_art__art__design_styles' },
   { label: 'Fantasy', value: 'fantasy' },
@@ -25,17 +27,29 @@ const selectSubject = (subject: string) => {
 <template>
   <section class="container my-6">
     <h1 class="font-bold">Featured Books in {{ selectedSubjectLabel }}</h1>
-    <ul class="flex flex-row">
-      <li v-for="subject in featureBooksSubjects" :key="subject.value">
-        <button @click="selectSubject(subject.value)">{{ subject.label }}</button>
-      </li>
-    </ul>
-    <div v-if="loading" class="grid grid-cols-4 gap-4">
-      <BookCardSkeleton v-for="n in 4" :key="n" />
+    <FeaturedBookCategories
+      @select-subject="selectSubject"
+      :subjects="featureBooksSubjects"
+    />
+    <div
+      v-if="loading"
+      class="grid grid-cols-4 gap-4"
+    >
+      <BookCardSkeleton
+        v-for="n in 4"
+        :key="n"
+      />
     </div>
     <div v-else-if="error">{{ error }}</div>
-    <div v-else class="grid grid-cols-4 gap-4">
-      <BookCard v-for="book in books" :key="book.key" :book="book" />
+    <div
+      v-else
+      class="grid grid-cols-4 gap-4"
+    >
+      <BookCard
+        v-for="book in books"
+        :key="book.key"
+        :book="book"
+      />
     </div>
   </section>
 </template>
