@@ -1,4 +1,6 @@
-<script setup lang="ts"></script>
+<script setup lang="ts">
+import BannerDiscover from '@/components/Banner/BannerDiscover.vue'
+</script>
 
 <template>
   <section class="container">
@@ -33,4 +35,5 @@
     </p>
     <p><strong>Happy reading. One book at a time.</strong></p>
   </section>
+  <BannerDiscover />
 </template>
