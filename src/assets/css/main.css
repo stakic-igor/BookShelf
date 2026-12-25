@@ -7,7 +7,7 @@
 
 @font-face {
   font-family: 'Inter';
-  src: url('../font/InterVariable.woff2') format('woff2');
+  src: url('../fonts/InterVariable.woff2') format('woff2');
   font-weight: 100 900;
   font-style: normal;
   font-display: swap;
@@ -17,67 +17,67 @@
   --font-sans: 'Inter', ui-sans-serif, system-ui, sans-serif;
 
   /* Rose – base #C33149 */
-  --color-rose-50: #F9EAED;
-  --color-rose-100: #F3D6DB;
-  --color-rose-200: #E7ADB6;
-  --color-rose-300: #DB8392;
-  --color-rose-400: #CF5A6D;
-  --color-rose-500: #C33149;
-  --color-rose-600: #A62A3E;
+  --color-rose-50: #f9eaed;
+  --color-rose-100: #f3d6db;
+  --color-rose-200: #e7adb6;
+  --color-rose-300: #db8392;
+  --color-rose-400: #cf5a6d;
+  --color-rose-500: #c33149;
+  --color-rose-600: #a62a3e;
   --color-rose-700: #892233;
-  --color-rose-800: #6B1B28;
-  --color-rose-900: #4E141D;
-  --color-rose-950: #310C12;
+  --color-rose-800: #6b1b28;
+  --color-rose-900: #4e141d;
+  --color-rose-950: #310c12;
 
   /* Leaf – base #A8C256 */
-  --color-leaf-50: #F6F9EE;
-  --color-leaf-100: #EEF3DD;
-  --color-leaf-200: #DCE7BB;
-  --color-leaf-300: #CBDA9A;
-  --color-leaf-400: #B9CE78;
-  --color-leaf-500: #A8C256;
-  --color-leaf-600: #8FA549;
-  --color-leaf-700: #76883C;
-  --color-leaf-800: #5C6B2F;
-  --color-leaf-900: #434E22;
-  --color-leaf-950: #2A3116;
+  --color-leaf-50: #f6f9ee;
+  --color-leaf-100: #eef3dd;
+  --color-leaf-200: #dce7bb;
+  --color-leaf-300: #cbda9a;
+  --color-leaf-400: #b9ce78;
+  --color-leaf-500: #a8c256;
+  --color-leaf-600: #8fa549;
+  --color-leaf-700: #76883c;
+  --color-leaf-800: #5c6b2f;
+  --color-leaf-900: #434e22;
+  --color-leaf-950: #2a3116;
 
   /* Cream – base #F3D9B1 */
-  --color-cream-50: #FEFBF7;
-  --color-cream-100: #FDF7EF;
-  --color-cream-200: #FAF0E0;
-  --color-cream-300: #F8E8D0;
-  --color-cream-400: #F5E1C1;
-  --color-cream-500: #F3D9B1;
-  --color-cream-600: #CFB896;
-  --color-cream-700: #AA987C;
+  --color-cream-50: #fefbf7;
+  --color-cream-100: #fdf7ef;
+  --color-cream-200: #faf0e0;
+  --color-cream-300: #f8e8d0;
+  --color-cream-400: #f5e1c1;
+  --color-cream-500: #f3d9b1;
+  --color-cream-600: #cfb896;
+  --color-cream-700: #aa987c;
   --color-cream-800: #867761;
   --color-cream-900: #615747;
-  --color-cream-950: #3D362C;
+  --color-cream-950: #3d362c;
 
   /* Clay – base #C29979 */
-  --color-clay-50: #F9F5F2;
-  --color-clay-100: #F3EBE4;
-  --color-clay-200: #E7D6C9;
-  --color-clay-300: #DAC2AF;
-  --color-clay-400: #CEAD94;
-  --color-clay-500: #C29979;
-  --color-clay-600: #A58267;
-  --color-clay-700: #886B55;
-  --color-clay-800: #6B5443;
-  --color-clay-900: #4E3D30;
-  --color-clay-950: #31261E;
+  --color-clay-50: #f9f5f2;
+  --color-clay-100: #f3ebe4;
+  --color-clay-200: #e7d6c9;
+  --color-clay-300: #dac2af;
+  --color-clay-400: #cead94;
+  --color-clay-500: #c29979;
+  --color-clay-600: #a58267;
+  --color-clay-700: #886b55;
+  --color-clay-800: #6b5443;
+  --color-clay-900: #4e3d30;
+  --color-clay-950: #31261e;
 
   /* Brick – base #A22522 */
-  --color-brick-50: #F6E9E9;
-  --color-brick-100: #ECD3D3;
-  --color-brick-200: #DAA8A7;
-  --color-brick-300: #C77C7A;
-  --color-brick-400: #B5514E;
-  --color-brick-500: #A22522;
-  --color-brick-600: #8A1F1D;
-  --color-brick-700: #711A18;
+  --color-brick-50: #f6e9e9;
+  --color-brick-100: #ecd3d3;
+  --color-brick-200: #daa8a7;
+  --color-brick-300: #c77c7a;
+  --color-brick-400: #b5514e;
+  --color-brick-500: #a22522;
+  --color-brick-600: #8a1f1d;
+  --color-brick-700: #711a18;
   --color-brick-800: #591413;
-  --color-brick-900: #410F0E;
+  --color-brick-900: #410f0e;
   --color-brick-950: #290909;
 }
