@@ -26,7 +26,9 @@ const selectSubject = (subject: string) => {
 
 <template>
   <section class="container my-6">
-    <h1 class="font-bold">Featured Books in {{ selectedSubjectLabel }}</h1>
+    <p class="text-base">
+      Featured Books in <span class="font-semibold">{{ selectedSubjectLabel }}</span>
+    </p>
     <FeaturedBookCategories
       @select-subject="selectSubject"
       :subjects="featureBooksSubjects"

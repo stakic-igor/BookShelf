@@ -4,7 +4,7 @@ import BannerDiscover from '@/components/Banner/BannerDiscover.vue'
 
 <template>
   <section class="container">
-    <h1 class="font-bold">About BookShelf</h1>
+    <h1 class="text-3xl font-bold my-6 text-center">About BookShelf</h1>
     <h2 class="font-bold">A little space for people who love books</h2>
     <p>
       BookShelf is a simple book discovery and personal library app, created to make exploring,
