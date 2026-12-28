@@ -88,6 +88,7 @@ const handleSearch = (searchQuery: string) => {
       />
     </div>
     <AppPagination
+      v-if="totalPages"
       :totalPages="totalPages"
       :currentPage="currentPage"
       @change="currentPage = $event"

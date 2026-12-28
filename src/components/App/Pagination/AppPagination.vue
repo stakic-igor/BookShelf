@@ -23,7 +23,8 @@ const goToNextPage = () => {
   <div class="flex flex-col">
     <div class="flex flex-row">
       <button
-        class="p-2 bg-amber-800 disabled:opacity-50 "
+        class="p-2 bg-cream-800 disabled:opacity-50"
+        :class="[currentPage <= 1 ? 'cursor-not-allowed' : 'cursor-pointer']"
         :disabled="currentPage <= 1"
         @click="goToPreviousPage"
       >
@@ -31,7 +32,8 @@ const goToNextPage = () => {
       </button>
       <div>Current page: {{ currentPage }}</div>
       <button
-        class="p-2 bg-amber-800 disabled:opacity-50"
+        class="p-2 bg-cream-800 disabled:opacity-50"
+        :class="[currentPage >= totalPages ? 'cursor-not-allowed' : 'cursor-pointer']"
         :disabled="currentPage >= totalPages"
         @click="goToNextPage"
       >
