@@ -19,7 +19,7 @@ const selectSubject = (subject: string) => {
 
 <template>
   <section class="container my-6">
-    <p class="text-base">
+    <p class="text-base mb-1">
       Featured Books in <span class="font-semibold">{{ selectedSubjectLabel }}</span>
     </p>
     <FeaturedBookCategories

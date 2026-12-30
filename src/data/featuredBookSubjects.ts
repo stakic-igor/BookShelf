@@ -11,9 +11,9 @@ interface FeaturedBookSubject {
   icon: Component
 }
 export const featureBooksSubjects: FeaturedBookSubject[] = [
+  { label: 'Science Fiction', value: 'science_fiction', icon: IconScienceFiction },
   { label: 'Art', value: 'history_of_art__art__design_styles', icon: IconArt },
   { label: 'Fantasy', value: 'fantasy', icon: IconFantasy },
-  { label: 'Science Fiction', value: 'science_fiction', icon: IconScienceFiction },
   { label: 'History', value: 'history', icon: IconTextScroll },
   { label: 'Philosophy', value: 'philosophy', icon: IconPhilosophy },
 ]
