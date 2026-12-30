@@ -32,26 +32,29 @@ const selectSubject = (subject: string) => {
     <FeaturedBookCategories
       @select-subject="selectSubject"
       :subjects="featureBooksSubjects"
+      :selected-subject="selectedSubject"
     />
-    <div
-      v-if="loading"
-      class="grid grid-cols-4 gap-4"
-    >
-      <BookCardSkeleton
-        v-for="n in 4"
-        :key="n"
-      />
-    </div>
-    <div v-else-if="error">{{ error }}</div>
-    <div
-      v-else
-      class="grid grid-cols-4 gap-4"
-    >
-      <BookCard
-        v-for="book in books"
-        :key="book.key"
-        :book="book"
-      />
-    </div>
+    <section class="my-4">
+      <div
+        v-if="loading"
+        class="grid grid-cols-4 gap-4"
+      >
+        <BookCardSkeleton
+          v-for="n in 4"
+          :key="n"
+        />
+      </div>
+      <div v-else-if="error">{{ error }}</div>
+      <div
+        v-else
+        class="grid grid-cols-4 gap-4"
+      >
+        <BookCard
+          v-for="book in books"
+          :key="book.key"
+          :book="book"
+        />
+      </div>
+    </section>
   </section>
 </template>

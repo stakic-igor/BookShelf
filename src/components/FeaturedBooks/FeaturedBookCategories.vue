@@ -1,6 +1,8 @@
 <script setup lang="ts">
+import AppPill from '@/components/App/Pill/AppPill.vue'
 defineProps<{
   subjects: { label: string; value: string }[]
+  selectedSubject: string
 }>()
 
 defineEmits<{
@@ -15,12 +17,15 @@ defineEmits<{
       :key="subject.value"
       class="mr-2"
     >
-      <button
-        @click="$emit('selectSubject', subject.value)"
-        class="cursor-pointer"
-      >
-        {{ subject.label }}
-      </button>
+      <AppPill>
+        <button
+          @click="$emit('selectSubject', subject.value)"
+          class="cursor-pointer"
+          :class="{ 'text-amber-300': subject.value === selectedSubject }"
+        >
+          {{ subject.label }}
+        </button>
+      </AppPill>
     </div>
   </div>
 </template>
