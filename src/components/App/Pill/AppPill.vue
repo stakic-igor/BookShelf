@@ -1,7 +1,12 @@
-<script setup lang="ts"></script>
+<script setup lang="ts">
+import IconSearch from '@/components/Icons/IconSearch.vue'
+</script>
 
 <template>
-  <div class="inline-block px-4 py-2 bg-gray-200 rounded-full cursor-pointer">
+  <div class="flex flex-row px-1 py-1 border border-gray-200 rounded-full cursor-pointer">
+    <div class="rounded-full bg-rose-300 w-9 h-9 flex items-center justify-center">
+      <IconSearch />
+    </div>
     <slot></slot>
   </div>
 </template>
