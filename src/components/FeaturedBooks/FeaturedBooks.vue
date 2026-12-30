@@ -4,20 +4,7 @@ import BookCard from '@/components/Card/BookCard.vue'
 import BookCardSkeleton from '@/components/Card/BookCardSkeleton.vue'
 import { computed } from 'vue'
 import FeaturedBookCategories from './FeaturedBookCategories.vue'
-import IconArt from '@/components/Icons/IconArt.vue'
-import IconFantasy from '@/components/Icons/IconFantasy.vue'
-import IconScienceFiction from '@/components/Icons/IconScienceFiction.vue'
-import IconTextScroll from '@/components/Icons/IconTextScroll.vue'
-import IconPhilosophy from '@/components/Icons/IconPhilosophy.vue'
-
-
-const featureBooksSubjects = [
-  { label: 'Art', value: 'history_of_art__art__design_styles', icon: IconArt },
-  { label: 'Fantasy', value: 'fantasy', icon: IconFantasy },
-  { label: 'Science Fiction', value: 'science_fiction', icon: IconScienceFiction },
-  { label: 'History', value: 'history', icon: IconTextScroll },
-  { label: 'Philosophy', value: 'philosophy', icon: IconPhilosophy },
-]
+import { featureBooksSubjects } from '@/data/featuredBookSubjects'
 
 const { books, loading, error, selectedSubject } = useFeaturedBooks()
 const selectedSubjectLabel = computed(() => {
