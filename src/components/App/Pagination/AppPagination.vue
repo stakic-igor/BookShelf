@@ -21,7 +21,7 @@ const goToNextPage = () => {
 
 <template>
   <div class="flex flex-col">
-    <div class="flex flex-row">
+    <div class="flex flex-row justify-center">
       <button
         class="p-2 bg-cream-800 disabled:opacity-50"
         :class="[currentPage <= 1 ? 'cursor-not-allowed' : 'cursor-pointer']"
